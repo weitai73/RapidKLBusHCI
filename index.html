@@ -13,6 +13,7 @@
   <script src="theme.js?v=20261119-3"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atmosphere.css?v=20261119-3">
+  <link rel="stylesheet" href="workflow.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -103,7 +104,11 @@
       <div class="container">
         <div class="section-heading">
           <div><div class="eyebrow">THE OPERATIONS DESK</div><h2 id="dashboard-title">See the gap. Take action.</h2><p>Understand the interval between buses, then coordinate the next step.</p></div>
-          <div class="sample-badge"><span></span> Sample data <strong>12:20 MYT</strong></div>
+          <div class="sample-controls">
+            <button type="button" class="button button-outline button-small" id="supervisor-demo" aria-haspopup="dialog">Supervisor demo</button>
+            <a class="text-button" id="exit-example" href="?#dashboard" hidden>Exit example</a>
+            <div class="sample-badge"><span></span> Sample data <strong>12:20 MYT</strong></div>
+          </div>
         </div>
         <div class="dashboard-shell">
           <div class="dashboard-toolbar">
@@ -129,11 +134,11 @@
               <div class="panel-heading"><div><h3 id="departures-heading">Departure board</h3><p>Planned times, current estimates and next actions</p></div><span class="table-label">TODAY'S SCENARIO</span></div>
               <div class="table-scroll"><table class="departures-table"><thead><tr><th scope="col">Bus / trip</th><th scope="col">Planned</th><th scope="col">Actual / estimate</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody id="departures-body"></tbody></table></div>
             </section>
-            <section class="panel activity-panel" aria-labelledby="activity-heading"><div class="panel-heading"><div><h3 id="activity-heading">Response activity</h3><p>Every action, accounted for</p></div></div><ol id="activity-list" class="activity-list"></ol></section>
+            <section class="panel activity-panel" aria-labelledby="activity-heading"><div class="panel-heading"><div><h3 id="activity-heading">Response activity</h3><p>Latest actions across all routes</p></div></div><ol id="activity-list" class="activity-list"></ol></section>
           </div>
           <div class="dashboard-footnote"><span><svg class="icon"><use href="#i-info"/></svg> Student concept · Illustrative data, not a live Rapid KL feed</span><button class="text-button" id="reset-demo" type="button">Reset demo</button></div>
         </div>
-        <section class="passenger-notice" aria-labelledby="passenger-notice-heading"><div class="notice-icon"><svg class="icon"><use href="#i-message"/></svg></div><div><span class="eyebrow">PASSENGER INFORMATION PREVIEW</span><h3 id="passenger-notice-heading">Keep everyone in the loop.</h3><p id="passenger-notice-text">No service notice has been prepared. Staff can create an update from the dashboard.</p><small id="passenger-notice-time">Demo notices appear here only; nothing is sent to passengers.</small></div></section>
+        <section class="passenger-notice" aria-live="polite" aria-labelledby="passenger-notice-heading"><div class="notice-icon"><svg class="icon"><use href="#i-message"/></svg></div><div><span class="eyebrow">PASSENGER INFORMATION PREVIEW</span><h3 id="passenger-notice-heading">Keep everyone in the loop.</h3><p id="passenger-notice-text">No service notice has been prepared. Staff can create an update from the dashboard.</p><small id="passenger-notice-time">Demo notices stay on this device.</small><button type="button" class="text-button" id="review-notice" hidden>Review outdated notice</button></div></section>
       </div>
     </section>
 
@@ -145,7 +150,7 @@
 
     <section class="support-section section" id="support" aria-labelledby="support-title">
       <div class="container support-grid"><div class="support-intro"><div class="eyebrow">HERE TO HELP</div><h2 id="support-title">Good service starts<br>with a conversation.</h2><p>Have a question about your journey? Reach Rapid KL through its official customer service channels.</p><div class="support-contact"><a href="tel:+60378852585"><svg class="icon"><use href="#i-phone"/></svg><span><small>RAPID KL HELPLINE</small>03-7885 2585</span><span class="contact-arrow">↗</span></a><a href="mailto:suggest@rapidkl.com.my"><svg class="icon"><use href="#i-mail"/></svg><span><small>EMAIL CUSTOMER SERVICE</small>suggest@rapidkl.com.my</span><span class="contact-arrow">↗</span></a></div><button class="button button-dark" id="support-button" type="button">Try the enquiry form <svg class="icon"><use href="#i-arrow"/></svg></button><p class="support-disclaimer">The prototype enquiry form saves a demo record on this device. Use the official channels above for actual assistance.</p></div>
-        <div class="faq"><h3>A few helpful answers</h3><details><summary>What does the interval between buses mean?</summary><p>Also called headway, it is the time between consecutive buses passing the same stop in the same direction. The target can vary by route and operating period.</p></details><details><summary>Are these actual bus arrival times?</summary><p>No. This student prototype uses fictional routes, times and incidents to demonstrate the proposed workflow. It is not connected to Rapid KL operations.</p></details><details><summary>Who can use the service dashboard?</summary><p>The concept is designed for operations controllers, terminal dispatchers and depot supervisors. You can explore the sample data, then use a demo staff account to try operational actions.</p></details><details><summary>Does a replacement request change an arrival time?</summary><p>No. A request must be reviewed, and vehicle availability must be confirmed. The forecast stays unchanged until there is a confirmed operational update.</p></details><details><summary>How can I try the staff login?</summary><p>Select Staff login, choose Controller or Supervisor, and select Fill demo credentials. These accounts only demonstrate the interface; they do not provide access to a real staff system.</p></details></div>
+        <div class="faq"><h3>A few helpful answers</h3><details><summary>What does the interval between buses mean?</summary><p>Also called headway, it is the time between consecutive buses passing the same stop in the same direction. The target can vary by route and operating period.</p></details><details><summary>Are these actual bus arrival times?</summary><p>No. This student prototype uses fictional routes, times and incidents to demonstrate the proposed workflow. It is not connected to Rapid KL operations.</p></details><details><summary>Who can use the service dashboard?</summary><p>The concept is designed for operations controllers, terminal dispatchers and depot supervisors. You can explore the sample data, then use a demo staff account to try operational actions.</p></details><details><summary>Does a replacement request change an arrival time?</summary><p>No. The depot supervisor checks both the bus and the driver. The forecast stays unchanged until the terminal controller confirms departure.</p></details><details><summary>How can I try the staff login?</summary><p>Select Staff login, choose Controller or Supervisor, and select Fill demo credentials. These accounts only demonstrate the interface; they do not provide access to a real staff system.</p></details></div>
       </div>
     </section>
   </main>
@@ -158,7 +163,42 @@
 
   <dialog class="modal incident-modal" id="incident-dialog" aria-labelledby="incident-title"><button class="dialog-close icon-button" data-close type="button" aria-label="Close incident"><svg class="icon"><use href="#i-close"/></svg></button><div id="incident-content"></div></dialog>
 
-  <dialog class="modal notice-modal" id="notice-dialog" aria-labelledby="notice-title"><button class="dialog-close icon-button" data-close type="button" aria-label="Close passenger update"><svg class="icon"><use href="#i-close"/></svg></button><div class="eyebrow">KEEP PASSENGERS INFORMED</div><h2 id="notice-title">Prepare a service update</h2><p class="modal-description">Create a preview for the selected route. This demo does not send messages to passengers.</p><form id="notice-form"><label class="field-label" for="notice-message">Passenger message</label><textarea id="notice-message" rows="5" minlength="15" maxlength="400" required></textarea><p class="field-help">Include the route, disruption and revised estimate if confirmed.</p><button class="button button-dark full-width" type="submit">Save notice preview <svg class="icon"><use href="#i-arrow"/></svg></button></form></dialog>
+  <dialog class="modal" id="example-dialog" aria-labelledby="example-title">
+    <button class="dialog-close icon-button" data-close type="button" aria-label="Close supervisor demo"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="eyebrow">D01 · SAMPLE REQUEST</div>
+    <h2 id="example-title">Try a supervisor review</h2>
+    <p>Start as the depot supervisor with a request from Sunway Terminal. These examples restart on reload and leave your saved dashboard unchanged.</p>
+    <button class="example-option" type="button" data-driver="available">
+      <strong>Driver available</strong><span>Check RK201 and DR07 for the 12:20 trip.</span>
+    </button>
+    <button class="example-option" type="button" data-driver="unavailable">
+      <strong>Driver assigned elsewhere</strong><span>Review a request with no standby driver.</span>
+    </button>
+  </dialog>
+
+  <dialog class="modal notice-modal" id="notice-dialog" aria-labelledby="notice-title">
+    <button class="dialog-close icon-button" data-close type="button" aria-label="Close passenger update"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="eyebrow">PASSENGER INFORMATION</div>
+    <h2 id="notice-title">Prepare a service update</h2>
+    <p class="modal-description">Preview only. No message will be sent to passengers.</p>
+    <form id="notice-form">
+      <div id="notice-context" hidden>
+        <strong>Service details changed</strong>
+        <p id="notice-warning" role="status">Check the new departure details before saving.</p>
+        <details id="previous-notice"><summary>View previous wording</summary><p id="previous-wording"></p></details>
+        <button type="button" class="text-button" id="refresh-notice">Use latest details</button>
+      </div>
+      <div class="notice-facts" aria-live="polite">
+        <strong id="notice-route"></strong>
+        <p id="notice-timing"></p>
+      </div>
+      <label class="field-label" for="notice-message">Additional guidance (optional)</label>
+      <textarea id="notice-message" rows="3" maxlength="240" aria-describedby="notice-help notice-error" placeholder="Please allow extra time for your journey."></textarea>
+      <p id="notice-help" class="field-help">The dashboard supplies the bus, time and departure status. Add only practical advice for passengers.</p>
+      <p class="form-error" id="notice-error" role="alert" hidden></p>
+      <button class="button button-dark full-width" type="submit">Save notice preview <svg class="icon"><use href="#i-arrow"/></svg></button>
+    </form>
+  </dialog>
 
   <dialog class="modal support-modal" id="support-dialog" aria-labelledby="support-dialog-title"><button class="dialog-close icon-button" data-close type="button" aria-label="Close enquiry"><svg class="icon"><use href="#i-close"/></svg></button><div class="eyebrow">CUSTOMER SERVICE</div><h2 id="support-dialog-title">How can we help?</h2><p class="modal-description">Try the enquiry flow. Your entry stays on this device and is not sent to Rapid KL. Please use sample details.</p><form id="support-form"><label class="field-label" for="enquiry-topic">Enquiry topic</label><select id="enquiry-topic" required>
 <option value="">Choose a topic</option>
